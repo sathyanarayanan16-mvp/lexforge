@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-olive-900 font-sans text-cream-soft antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold/40 text-olive-950;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/20 bg-white/10 shadow-glass backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply border border-white/25 bg-white/[0.15] shadow-glass backdrop-blur-2xl;
+  }
+
+  .glass-gold {
+    @apply border border-gold/30 bg-gold/[0.08] shadow-glass-gold backdrop-blur-xl;
+  }
+
+  .glass-ghost {
+    @apply border border-white/25 bg-white/[0.08] backdrop-blur-md transition-all duration-300;
+  }
+
+  .glass-ghost:hover {
+    @apply border-gold/50 bg-white/[0.15];
+  }
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
